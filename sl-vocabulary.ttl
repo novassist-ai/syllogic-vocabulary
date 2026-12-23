@@ -1,8 +1,7 @@
 # sl-vocabulary: the terms that rules, formulas, values, and tool bindings use.
 #
-# This file is the source of the names. The reference for authors is docs/vocabulary.
-# The SHACL shapes that check the assets are not in this file. They come with piece 1 of the build.
-# The namespace is permanent. The folder w3id has the registration of its address.
+# The namespace is https://w3id.org/syllogic/vocab#. The README tells how to use and extend it.
+# The SHACL shapes that check the assets are not in this file.
 
 @prefix sl:   <https://w3id.org/syllogic/vocab#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
