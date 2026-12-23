@@ -13,8 +13,8 @@
 
 <https://w3id.org/syllogic/vocab> a owl:Ontology ;
     rdfs:label      "Semantic layer vocabulary" ;
-    owl:versionIRI  <https://w3id.org/syllogic/vocab/1.1.0> ;
-    owl:versionInfo "1.1.0" ;
+    owl:versionIRI  <https://w3id.org/syllogic/vocab/1.2.0> ;
+    owl:versionInfo "1.2.0" ;
     skos:definition "The terms that the rule and calculation engine and Bundle CI understand."@en ;
     sh:declare      [ sh:prefix "sl" ; sh:namespace "https://w3id.org/syllogic/vocab#"^^xsd:anyURI ] .
 
@@ -37,6 +37,8 @@ sl:IdentifierPattern a owl:Class ; skos:definition "How to find an ID or a name 
 sl:QuantityKind a owl:Class ; skos:definition "What a value measures, and which operations are correct"@en .
 sl:CompletenessAssertion a owl:Class ; skos:definition "A record that a call returned all the data in its scope. The platform writes it."@en .
 sl:Extension a owl:Class ; skos:definition "A set of terms that an enterprise adds"@en .
+sl:TestCase a owl:Class ; skos:definition "A test of a rule, a formula, or a score: a file with facts, and the expected results"@en .
+sl:Evaluation a owl:Class ; skos:definition "A record of the state and the origin of one result or one derived fact. The engine writes it."@en .
 sl:AssetType a owl:Class ; skos:definition "A new type of asset that Bundle CI changes into standard assets"@en .
 
 # ---------- Properties ----------
@@ -48,7 +50,7 @@ sl:additive a owl:DatatypeProperty ; skos:scopeNote "Quantity kind"@en ; skos:de
 sl:appliesWhen a owl:ObjectProperty ; skos:scopeNote "Formula, score"@en ; skos:definition "A condition of use, with `sl:expression` and `sl:reason`"@en .
 sl:approvedBy a owl:DatatypeProperty ; skos:scopeNote "Policy parameter"@en ; skos:definition "Who approved the number"@en .
 sl:argument a owl:ObjectProperty ; skos:scopeNote "Function"@en ; skos:definition "One input of a function"@en .
-sl:asOf a owl:DatatypeProperty ; skos:scopeNote "Value node, result node"@en ; skos:definition "The moment for which the value is correct"@en .
+sl:asOf a owl:DatatypeProperty ; skos:scopeNote "Value node, result node, expected result"@en ; skos:definition "The moment for which the value is correct"@en .
 sl:asOfField a owl:DatatypeProperty ; skos:scopeNote "Lift mapping"@en ; skos:definition "The field with the as-of"@en .
 sl:asOfPolicy a owl:ObjectProperty ; skos:scopeNote "Formula, conversion"@en ; skos:definition "Which dates the inputs can have"@en .
 sl:asOfVariable a owl:DatatypeProperty ; skos:scopeNote "Input"@en ; skos:definition "The variable with the as-of of the value"@en .
@@ -64,6 +66,7 @@ sl:codeSystem a owl:DatatypeProperty ; skos:scopeNote "Unit"@en ; skos:definitio
 sl:comparator a owl:ObjectProperty ; skos:scopeNote "Value node"@en ; skos:definition "\"Less than\" or \"more than\""@en .
 sl:completeness a owl:ObjectProperty ; skos:scopeNote "Tool binding, completeness assertion"@en ; skos:definition "How complete the response is"@en .
 sl:conditionColumn a owl:ObjectProperty ; skos:scopeNote "Decision table"@en ; skos:definition "A column that selects the row"@en .
+sl:constantValue a owl:DatatypeProperty ; skos:scopeNote "Tool input with `sl:Constant`"@en ; skos:definition "The value that each call sends"@en .
 sl:constraint a owl:ObjectProperty ; skos:scopeNote "`sl:supportsConstraint`"@en ; skos:definition "The type of filter that the tool applies"@en .
 sl:contractMajor a owl:DatatypeProperty ; skos:scopeNote "Tool binding, snapshot"@en ; skos:definition "The major version of the tool contract"@en .
 sl:contractVersion a owl:DatatypeProperty ; skos:scopeNote "Snapshot"@en ; skos:definition "The full version of the tool contract"@en .
@@ -76,10 +79,13 @@ sl:displayDecimals a owl:DatatypeProperty ; skos:scopeNote "Value type"@en ; sko
 sl:displayUnit a owl:ObjectProperty ; skos:scopeNote "Value type"@en ; skos:definition "The unit in an answer"@en .
 sl:entityClass a owl:ObjectProperty ; skos:scopeNote "Identifier pattern, tool input"@en ; skos:definition "The class of the entity"@en .
 sl:equals a rdf:Property ; skos:scopeNote "Criterion"@en ; skos:definition "The value that gives the points"@en .
+sl:evaluatedAsset a owl:ObjectProperty ; skos:scopeNote "Evaluation (engine)"@en ; skos:definition "The rule, the formula, or the score that the engine evaluated"@en .
+sl:evaluationIndex a rdfs:Resource ; skos:scopeNote "Session (engine)"@en ; skos:definition "The named graph with the evaluations"@en .
 sl:existenceMatch a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "The facets that the match of the tool tests"@en .
 sl:existenceMode a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "The tool can answer \"does one exist?\""@en .
 sl:expandsTo a owl:ObjectProperty ; skos:scopeNote "Asset type"@en ; skos:definition "The class of the assets that Bundle CI generates"@en .
 sl:expected a rdf:Property ; skos:scopeNote "Test case of a function"@en ; skos:definition "The expected result, or `sl:Unknown`"@en .
+sl:expectedResult a owl:ObjectProperty ; skos:scopeNote "Test case"@en ; skos:definition "One expected result, with its state"@en .
 sl:expression a owl:DatatypeProperty ; skos:scopeNote "Formula, conversion, condition, intermediate value, function, test case"@en ; skos:definition "A SPARQL expression"@en .
 sl:facet a owl:ObjectProperty ; skos:scopeNote "Binding parts, provenance index"@en ; skos:definition "One property of a subject"@en .
 sl:facetAuthority a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "A rank for one facet or more"@en .
@@ -111,7 +117,7 @@ sl:inputSchema a owl:DatatypeProperty ; skos:scopeNote "Snapshot"@en ; skos:defi
 sl:instruction a owl:ObjectProperty ; skos:scopeNote "Class or property"@en ; skos:definition "Text that an answer must show"@en .
 sl:intermediate a owl:ObjectProperty ; skos:scopeNote "Formula, score"@en ; skos:definition "A named part of a calculation"@en .
 sl:interpretation a owl:ObjectProperty ; skos:scopeNote "Score"@en ; skos:definition "The meaning of a range of totals"@en .
-sl:interpretedAs a owl:ObjectProperty ; skos:scopeNote "Result node of a score"@en ; skos:definition "The meaning that the engine found"@en .
+sl:interpretedAs a owl:ObjectProperty ; skos:scopeNote "Result node of a score, expected result"@en ; skos:definition "The meaning that the engine found"@en .
 sl:isFallback a owl:DatatypeProperty ; skos:scopeNote "Provenance index"@en ; skos:definition "True if the call replaced a failed call"@en .
 sl:key a owl:ObjectProperty ; skos:scopeNote "Input with `sl:resultOf`"@en ; skos:definition "One more key of the result to read"@en .
 sl:keyField a owl:DatatypeProperty ; skos:scopeNote "Lift mapping"@en ; skos:definition "The field with the source key"@en .
@@ -170,6 +176,7 @@ sl:requires a owl:ObjectProperty ; skos:scopeNote "Value type, kind"@en ; skos:d
 sl:resultClass a owl:ObjectProperty ; skos:scopeNote "Formula, score"@en ; skos:definition "The class of the result node"@en .
 sl:resultKey a owl:ObjectProperty ; skos:scopeNote "Formula"@en ; skos:definition "A variable, and the property to it"@en .
 sl:resultOf a owl:ObjectProperty ; skos:scopeNote "Input, criterion"@en ; skos:definition "The result class of a different formula or score"@en .
+sl:resultState a owl:ObjectProperty ; skos:scopeNote "Evaluation (engine), expected result"@en ; skos:definition "If the result is known, and if not, why not"@en .
 sl:retrievedAt a owl:DatatypeProperty ; skos:scopeNote "Provenance index"@en ; skos:definition "The retrieval time"@en .
 sl:returns a owl:ObjectProperty ; skos:scopeNote "Function"@en ; skos:definition "The datatype and the quantity kind of the result"@en .
 sl:rounding a owl:ObjectProperty ; skos:scopeNote "Value type"@en ; skos:definition "How the answer rounds"@en .
@@ -185,6 +192,7 @@ sl:sourceKey a owl:ObjectProperty ; skos:scopeNote "Identifier pattern"@en ; sko
 sl:standardLimit a owl:DatatypeProperty ; skos:scopeNote "Value node (engine)"@en ; skos:definition "The limit of a value with a comparator"@en .
 sl:standardUnit a owl:ObjectProperty ; skos:scopeNote "Value type"@en ; skos:definition "The unit of rules and formulas"@en .
 sl:standardValue a owl:DatatypeProperty ; skos:scopeNote "Value node, result node (engine)"@en ; skos:definition "The value in the standard unit"@en .
+sl:stateReason a owl:DatatypeProperty ; skos:scopeNote "Evaluation (engine), expected result"@en ; skos:definition "The text that tells why a result is unknown or not applicable"@en .
 sl:status a owl:ObjectProperty ; skos:scopeNote "Value node"@en ; skos:definition "For example `sl:Final`"@en .
 sl:subjectClass a owl:ObjectProperty ; skos:scopeNote "Score, tool binding"@en ; skos:definition "The class of the subject"@en .
 sl:subjectKey a owl:ObjectProperty ; skos:scopeNote "Score"@en ; skos:definition "The property from the result to the subject"@en .
@@ -194,6 +202,8 @@ sl:suppliesFacet a owl:ObjectProperty ; skos:scopeNote "Tool binding (derived)"@
 sl:supportsConstraint a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "A filter that the tool applies"@en .
 sl:testCase a rdf:Property ; skos:scopeNote "Rule, formula, score, function"@en ; skos:definition "An input file with the expected result. For a function, a node with an expression."@en .
 sl:testData a owl:DatatypeProperty ; skos:scopeNote "Test case of a set function"@en ; skos:definition "The rows, as comma-separated values with a header"@en .
+sl:testInput a owl:DatatypeProperty ; skos:scopeNote "Test case"@en ; skos:definition "The path of the TriG file with the facts"@en .
+sl:testInstant a owl:DatatypeProperty ; skos:scopeNote "Test case"@en ; skos:definition "The date and the time that the engine uses as the time of the request"@en .
 sl:text a owl:DatatypeProperty ; skos:scopeNote "Instruction"@en ; skos:definition "The text to show"@en .
 sl:timeBasis a owl:ObjectProperty ; skos:scopeNote "Attribute"@en ; skos:definition "At a time, over a period, or fixed"@en .
 sl:timeout a owl:DatatypeProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "The longest time of a call"@en .
@@ -208,8 +218,9 @@ sl:unitCode a owl:DatatypeProperty ; skos:scopeNote "Unit"@en ; skos:definition 
 sl:unitField a owl:DatatypeProperty ; skos:scopeNote "Lift field"@en ; skos:definition "The field with the unit code"@en .
 sl:upTo a owl:DatatypeProperty ; skos:scopeNote "Limits"@en ; skos:definition "The value must be equal to the limit or less"@en .
 sl:usedBinding a owl:ObjectProperty ; skos:scopeNote "Provenance index"@en ; skos:definition "The tool binding of the call"@en .
+sl:usedNode a rdf:Property ; skos:scopeNote "Evaluation (engine)"@en ; skos:definition "A node that the engine read for the result: an entity, a value node, a result node, or an evaluation"@en .
 sl:usesConversion a owl:ObjectProperty ; skos:scopeNote "Attribute"@en ; skos:definition "A conversion that is correct for this attribute"@en .
-sl:value a rdf:Property ; skos:scopeNote "Value node, result node"@en ; skos:definition "The recorded or calculated value"@en .
+sl:value a rdf:Property ; skos:scopeNote "Value node, result node, expected result"@en ; skos:definition "The recorded or calculated value"@en .
 sl:valueType a owl:ObjectProperty ; skos:scopeNote "Attribute, result class, parameter"@en ; skos:definition "The value type"@en .
 sl:variable a owl:DatatypeProperty ; skos:scopeNote "Input, result key, intermediate value, argument"@en ; skos:definition "The name of a variable, without the question mark"@en .
 sl:via a owl:ObjectProperty ; skos:scopeNote "`sl:linkedFacet`"@en ; skos:definition "The property that reaches the object"@en .
@@ -281,8 +292,14 @@ sl:Method a sl:Characteristic ; skos:definition "The value has sl:method"@en .
 sl:Uncertainty a sl:Characteristic ; skos:definition "The value has sl:uncertainty"@en .
 
 sl:MissingDataBehavior a owl:Class ; skos:definition "What to do when data is missing"@en .
-sl:Unknown a sl:MissingDataBehavior ; skos:definition "The result is unknown"@en .
+sl:Unknown a sl:MissingDataBehavior , sl:ResultState ; skos:definition "The result is unknown"@en .
 sl:UseAvailable a sl:MissingDataBehavior ; skos:definition "Use the available data, and disclose the missing data"@en .
+
+sl:ResultState a owl:Class ; skos:definition "The state of a result or of a derived fact"@en .
+# sl:Unknown is also a state. Its definition is with sl:MissingDataBehavior.
+sl:Known a sl:ResultState ; skos:definition "The engine calculated the value, or derived the fact"@en .
+sl:NotApplicable a sl:ResultState ; skos:definition "The calculation is not correct for this subject"@en .
+sl:NotDerived a sl:ResultState ; skos:definition "The data is sufficient, and the rule does not give the fact. Only for an expected result."@en .
 
 sl:RuleKind a owl:Class ; skos:definition "Which facts a rule reads"@en .
 sl:DerivationRule a sl:RuleKind ; skos:definition "All the facts together"@en .
@@ -322,6 +339,7 @@ sl:WindowEnd a sl:InputSource ; skos:definition "The end of the time window"@en 
 sl:AsOfDate a sl:InputSource ; skos:definition "The as-of date of the question"@en .
 sl:ContextGraphFact a sl:InputSource ; skos:definition "A fact of an earlier round"@en .
 sl:EntityMention a sl:InputSource ; skos:definition "The text of a name"@en .
+sl:Constant a sl:InputSource ; skos:definition "A fixed value of the binding"@en .
 
 sl:MentionKind a owl:Class ; skos:definition "How a question names an entity"@en .
 sl:IdentifierMention a sl:MentionKind ; skos:definition "With an ID"@en .
