@@ -13,8 +13,8 @@
 
 <https://w3id.org/syllogic/vocab> a owl:Ontology ;
     rdfs:label      "Semantic layer vocabulary" ;
-    owl:versionIRI  <https://w3id.org/syllogic/vocab/1.0.0> ;
-    owl:versionInfo "1.0.0" ;
+    owl:versionIRI  <https://w3id.org/syllogic/vocab/1.1.0> ;
+    owl:versionInfo "1.1.0" ;
     skos:definition "The terms that the rule and calculation engine and Bundle CI understand."@en ;
     sh:declare      [ sh:prefix "sl" ; sh:namespace "https://w3id.org/syllogic/vocab#"^^xsd:anyURI ] .
 
@@ -124,6 +124,7 @@ sl:linkedProperty a owl:ObjectProperty ; skos:scopeNote "Tool binding (derived)"
 sl:low a owl:DatatypeProperty ; skos:scopeNote "Range"@en ; skos:definition "The lower end of a reference or permitted range"@en .
 sl:maxDays a owl:DatatypeProperty ; skos:scopeNote "`sl:supportsConstraint`"@en ; skos:definition "The longest time window"@en .
 sl:maximumAge a owl:DatatypeProperty ; skos:scopeNote "Input, criterion"@en ; skos:definition "The oldest permitted value"@en .
+sl:maximumDepth a owl:DatatypeProperty ; skos:scopeNote "Transitive property"@en ; skos:definition "The maximum number of links in a chain"@en .
 sl:maxRecords a owl:DatatypeProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "The maximum number of records"@en .
 sl:member a owl:DatatypeProperty ; skos:scopeNote "Set formula"@en ; skos:definition "The variable that identifies one item"@en .
 sl:mentionKind a owl:ObjectProperty ; skos:scopeNote "Identifier pattern"@en ; skos:definition "An ID or a name"@en .

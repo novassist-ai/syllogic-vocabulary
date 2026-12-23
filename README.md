@@ -6,7 +6,7 @@ This vocabulary lets an ontology describe values, rules, formulas, scores, and t
 |---|---|
 | Namespace | `https://w3id.org/syllogic/vocab#` |
 | Usual prefix | `sl:` |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | File | [`sl-vocabulary.ttl`](sl-vocabulary.ttl), in Turtle |
 
 ## Content
