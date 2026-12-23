@@ -1,0 +1,617 @@
+# sl-vocabulary: the terms that rules, formulas, values, and tool bindings use.
+#
+# The namespace is https://w3id.org/syllogic/vocab#. The README tells how to use and extend it.
+# The SHACL shapes that check the assets are not in this file.
+
+@prefix sl:   <https://w3id.org/syllogic/vocab#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/syllogic/vocab> a owl:Ontology ;
+    rdfs:label      "Semantic layer vocabulary" ;
+    owl:versionIRI  <https://w3id.org/syllogic/vocab/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    skos:definition "The terms that the rule and calculation engine and Bundle CI understand."@en ;
+    sh:declare      [ sh:prefix "sl" ; sh:namespace "https://w3id.org/syllogic/vocab#"^^xsd:anyURI ] .
+
+# ---------- Classes of assets ----------
+
+sl:Rule a owl:Class ; skos:definition "A governed rule"@en .
+sl:Formula a owl:Class ; skos:definition "A governed formula"@en .
+sl:Score a owl:Class ; skos:definition "A list of criteria with points"@en .
+sl:DecisionTable a owl:Class ; skos:definition "A table of limits, conditions, and results"@en .
+sl:PolicyParameter a owl:Class ; skos:definition "A named number that a policy sets, for example a guideline"@en .
+sl:Function a owl:Class ; skos:definition "A function that an expression can call. An extension can define its own."@en .
+sl:ValueType a owl:Class ; skos:definition "The description of a value"@en .
+sl:Unit a owl:Class ; skos:definition "A unit of one quantity kind"@en .
+sl:UnitConversion a owl:Class ; skos:definition "A formula that converts a value to a different unit"@en .
+sl:Tool a owl:Class ; skos:definition "A tool entry"@en .
+sl:ToolBinding a owl:Class ; skos:definition "The link between a tool contract and the ontology"@en .
+sl:LiftMapping a owl:Class ; skos:definition "The mapping of a response. Bundle CI generates it."@en .
+sl:DescriptorSnapshot a owl:Class ; skos:definition "A copy of the schemas of a tool. Bundle CI makes it."@en .
+sl:IdentifierPattern a owl:Class ; skos:definition "How to find an ID or a name in a question"@en .
+sl:QuantityKind a owl:Class ; skos:definition "What a value measures, and which operations are correct"@en .
+sl:CompletenessAssertion a owl:Class ; skos:definition "A record that a call returned all the data in its scope. The platform writes it."@en .
+sl:Extension a owl:Class ; skos:definition "A set of terms that an enterprise adds"@en .
+sl:AssetType a owl:Class ; skos:definition "A new type of asset that Bundle CI changes into standard assets"@en .
+
+# ---------- Properties ----------
+
+sl:above a owl:DatatypeProperty ; skos:scopeNote "Limits"@en ; skos:definition "The value must be more than the limit"@en .
+sl:absentReason a owl:ObjectProperty ; skos:scopeNote "Value node"@en ; skos:definition "Why a value is absent"@en .
+sl:acceptedCompleteness a owl:ObjectProperty ; skos:scopeNote "Rule, formula, score"@en ; skos:definition "A completeness basis that is sufficient for one facet"@en .
+sl:additive a owl:DatatypeProperty ; skos:scopeNote "Quantity kind"@en ; skos:definition "True if values of the kind can be added"@en .
+sl:appliesWhen a owl:ObjectProperty ; skos:scopeNote "Formula, score"@en ; skos:definition "A condition of use, with `sl:expression` and `sl:reason`"@en .
+sl:approvedBy a owl:DatatypeProperty ; skos:scopeNote "Policy parameter"@en ; skos:definition "Who approved the number"@en .
+sl:argument a owl:ObjectProperty ; skos:scopeNote "Function"@en ; skos:definition "One input of a function"@en .
+sl:asOf a owl:DatatypeProperty ; skos:scopeNote "Value node, result node"@en ; skos:definition "The moment for which the value is correct"@en .
+sl:asOfField a owl:DatatypeProperty ; skos:scopeNote "Lift mapping"@en ; skos:definition "The field with the as-of"@en .
+sl:asOfPolicy a owl:ObjectProperty ; skos:scopeNote "Formula, conversion"@en ; skos:definition "Which dates the inputs can have"@en .
+sl:asOfVariable a owl:DatatypeProperty ; skos:scopeNote "Input"@en ; skos:definition "The variable with the as-of of the value"@en .
+sl:band a owl:ObjectProperty ; skos:scopeNote "Criterion"@en ; skos:definition "A range of values with its own points"@en .
+sl:baseVersion a owl:DatatypeProperty ; skos:scopeNote "Extension"@en ; skos:definition "The version of `sl-vocabulary` that the extension needs"@en .
+sl:below a owl:DatatypeProperty ; skos:scopeNote "Limits"@en ; skos:definition "The value must be less than the limit"@en .
+sl:bindingKind a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "Fact binding or lookup binding"@en .
+sl:callAuthority a owl:ObjectProperty ; skos:scopeNote "Provenance index"@en ; skos:definition "The rank of a call for each facet"@en .
+sl:codeList a owl:ObjectProperty ; skos:scopeNote "Value type"@en ; skos:definition "The SKOS concept scheme of a code"@en .
+sl:codeOrder a owl:DatatypeProperty ; skos:scopeNote "Code"@en ; skos:definition "The position of a code in an ordered list"@en .
+sl:codePackage a owl:DatatypeProperty ; skos:scopeNote "Extension"@en ; skos:definition "The name and the version of the package with the hooks"@en .
+sl:codeSystem a owl:DatatypeProperty ; skos:scopeNote "Unit"@en ; skos:definition "The standard of the unit code, for example UCUM"@en .
+sl:comparator a owl:ObjectProperty ; skos:scopeNote "Value node"@en ; skos:definition "\"Less than\" or \"more than\""@en .
+sl:completeness a owl:ObjectProperty ; skos:scopeNote "Tool binding, completeness assertion"@en ; skos:definition "How complete the response is"@en .
+sl:conditionColumn a owl:ObjectProperty ; skos:scopeNote "Decision table"@en ; skos:definition "A column that selects the row"@en .
+sl:constraint a owl:ObjectProperty ; skos:scopeNote "`sl:supportsConstraint`"@en ; skos:definition "The type of filter that the tool applies"@en .
+sl:contractMajor a owl:DatatypeProperty ; skos:scopeNote "Tool binding, snapshot"@en ; skos:definition "The major version of the tool contract"@en .
+sl:contractVersion a owl:DatatypeProperty ; skos:scopeNote "Snapshot"@en ; skos:definition "The full version of the tool contract"@en .
+sl:coversClass a owl:ObjectProperty ; skos:scopeNote "Tool binding (derived)"@en ; skos:definition "A class that the binding covers. Do not write it."@en .
+sl:criterion a owl:ObjectProperty ; skos:scopeNote "Score"@en ; skos:definition "One reason to give points"@en .
+sl:datatype a owl:ObjectProperty ; skos:scopeNote "Value type"@en ; skos:definition "The XSD datatype"@en .
+sl:denominatorKind a owl:ObjectProperty ; skos:scopeNote "Quantity kind"@en ; skos:definition "The kind below the line of a quotient"@en .
+sl:digest a owl:DatatypeProperty ; skos:scopeNote "Snapshot, extension"@en ; skos:definition "The SHA-256 digest of the schemas or of a code package"@en .
+sl:displayDecimals a owl:DatatypeProperty ; skos:scopeNote "Value type"@en ; skos:definition "The number of decimals in an answer"@en .
+sl:displayUnit a owl:ObjectProperty ; skos:scopeNote "Value type"@en ; skos:definition "The unit in an answer"@en .
+sl:entityClass a owl:ObjectProperty ; skos:scopeNote "Identifier pattern, tool input"@en ; skos:definition "The class of the entity"@en .
+sl:equals a rdf:Property ; skos:scopeNote "Criterion"@en ; skos:definition "The value that gives the points"@en .
+sl:existenceMatch a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "The facets that the match of the tool tests"@en .
+sl:existenceMode a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "The tool can answer \"does one exist?\""@en .
+sl:expandsTo a owl:ObjectProperty ; skos:scopeNote "Asset type"@en ; skos:definition "The class of the assets that Bundle CI generates"@en .
+sl:expected a rdf:Property ; skos:scopeNote "Test case of a function"@en ; skos:definition "The expected result, or `sl:Unknown`"@en .
+sl:expression a owl:DatatypeProperty ; skos:scopeNote "Formula, conversion, condition, intermediate value, function, test case"@en ; skos:definition "A SPARQL expression"@en .
+sl:facet a owl:ObjectProperty ; skos:scopeNote "Binding parts, provenance index"@en ; skos:definition "One property of a subject"@en .
+sl:facetAuthority a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "A rank for one facet or more"@en .
+sl:fallback a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "A binding to use for one facet if the call fails"@en .
+sl:fallbackBinding a owl:ObjectProperty ; skos:scopeNote "`sl:fallback`"@en ; skos:definition "The tool binding that replaces this binding"@en .
+sl:field a owl:ObjectProperty ; skos:scopeNote "Lift mapping"@en ; skos:definition "One field of the response"@en .
+sl:fieldName a owl:DatatypeProperty ; skos:scopeNote "Lift field"@en ; skos:definition "The name of the field"@en .
+sl:fittedEquation a owl:DatatypeProperty ; skos:scopeNote "Formula"@en ; skos:definition "True for an equation from a study"@en .
+sl:form a owl:ObjectProperty ; skos:scopeNote "Value type"@en ; skos:definition "Quantity, range, code, and so on"@en .
+sl:format a owl:DatatypeProperty ; skos:scopeNote "Tool input"@en ; skos:definition "The format of a parameter, for example \"date\""@en .
+sl:forTool a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "The tool entry"@en .
+sl:freshness a owl:DatatypeProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "How long the session can use the facts again"@en .
+sl:from a owl:ObjectProperty ; skos:scopeNote "Tool input"@en ; skos:definition "The source of a parameter"@en .
+sl:fromCall a owl:ObjectProperty ; skos:scopeNote "Completeness assertion (engine)"@en ; skos:definition "The named graph of the call"@en .
+sl:fromUnit a owl:ObjectProperty ; skos:scopeNote "Conversion"@en ; skos:definition "The unit before the conversion"@en .
+sl:fromUnitVariable a owl:DatatypeProperty ; skos:scopeNote "Conversion"@en ; skos:definition "The query variable with the unit before the conversion"@en .
+sl:functionKind a owl:ObjectProperty ; skos:scopeNote "Function"@en ; skos:definition "Row function or set function"@en .
+sl:gives a owl:ObjectProperty ; skos:scopeNote "Interpretation row"@en ; skos:definition "The meaning of the total"@en .
+sl:greatestOf a owl:ObjectProperty ; skos:scopeNote "Criterion"@en ; skos:definition "A group. The highest points count."@en .
+sl:hasBinding a owl:ObjectProperty ; skos:scopeNote "Tool (derived)"@en ; skos:definition "The inverse of `sl:forTool`. Do not write it."@en .
+sl:hasSnapshot a owl:ObjectProperty ; skos:scopeNote "Tool"@en ; skos:definition "The descriptor snapshot. Bundle CI adds it."@en .
+sl:high a owl:DatatypeProperty ; skos:scopeNote "Range"@en ; skos:definition "The upper end of a reference or permitted range"@en .
+sl:identifierPattern a owl:ObjectProperty ; skos:scopeNote "Lookup binding"@en ; skos:definition "The pattern that a name must match"@en .
+sl:identityFacet a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "A property with a source key"@en .
+sl:ignoredField a owl:DatatypeProperty ; skos:scopeNote "Lift mapping"@en ; skos:definition "A field without a meaning"@en .
+sl:implementedBy a owl:DatatypeProperty ; skos:scopeNote "Function, selection, as-of policy, rounding"@en ; skos:definition "The class in the code package that does the calculation"@en .
+sl:input a owl:ObjectProperty ; skos:scopeNote "Formula, score, conversion, tool binding"@en ; skos:definition "One value that the asset reads"@en .
+sl:inputSchema a owl:DatatypeProperty ; skos:scopeNote "Snapshot"@en ; skos:definition "The JSON Schema of the input"@en .
+sl:instruction a owl:ObjectProperty ; skos:scopeNote "Class or property"@en ; skos:definition "Text that an answer must show"@en .
+sl:intermediate a owl:ObjectProperty ; skos:scopeNote "Formula, score"@en ; skos:definition "A named part of a calculation"@en .
+sl:interpretation a owl:ObjectProperty ; skos:scopeNote "Score"@en ; skos:definition "The meaning of a range of totals"@en .
+sl:interpretedAs a owl:ObjectProperty ; skos:scopeNote "Result node of a score"@en ; skos:definition "The meaning that the engine found"@en .
+sl:isFallback a owl:DatatypeProperty ; skos:scopeNote "Provenance index"@en ; skos:definition "True if the call replaced a failed call"@en .
+sl:key a owl:ObjectProperty ; skos:scopeNote "Input with `sl:resultOf`"@en ; skos:definition "One more key of the result to read"@en .
+sl:keyField a owl:DatatypeProperty ; skos:scopeNote "Lift mapping"@en ; skos:definition "The field with the source key"@en .
+sl:keyScope a owl:ObjectProperty ; skos:scopeNote "Lift mapping"@en ; skos:definition "`sl:Parent` if the key is unique only in its parent"@en .
+sl:liftMapping a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "The mapping of the response"@en .
+sl:limitType a owl:ObjectProperty ; skos:scopeNote "Value type of a range"@en ; skos:definition "The value type of the two ends"@en .
+sl:linkedClass a owl:ObjectProperty ; skos:scopeNote "Tool binding (derived)"@en ; skos:definition "The class of a linked object. Do not write it."@en .
+sl:linkedFacet a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "Properties of an object in the response"@en .
+sl:linkedProperty a owl:ObjectProperty ; skos:scopeNote "Tool binding (derived)"@en ; skos:definition "A property of a linked object. Do not write it."@en .
+sl:low a owl:DatatypeProperty ; skos:scopeNote "Range"@en ; skos:definition "The lower end of a reference or permitted range"@en .
+sl:maxDays a owl:DatatypeProperty ; skos:scopeNote "`sl:supportsConstraint`"@en ; skos:definition "The longest time window"@en .
+sl:maximumAge a owl:DatatypeProperty ; skos:scopeNote "Input, criterion"@en ; skos:definition "The oldest permitted value"@en .
+sl:maxRecords a owl:DatatypeProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "The maximum number of records"@en .
+sl:member a owl:DatatypeProperty ; skos:scopeNote "Set formula"@en ; skos:definition "The variable that identifies one item"@en .
+sl:mentionKind a owl:ObjectProperty ; skos:scopeNote "Identifier pattern"@en ; skos:definition "An ID or a name"@en .
+sl:method a rdf:Property ; skos:scopeNote "Value node"@en ; skos:definition "The method or the device"@en .
+sl:minimum a owl:DatatypeProperty ; skos:scopeNote "Limits"@en ; skos:definition "The value must be equal to the limit or more"@en .
+sl:minimumCount a owl:DatatypeProperty ; skos:scopeNote "Set formula, score"@en ; skos:definition "The number of values that are necessary with `sl:UseAvailable`"@en .
+sl:missingData a owl:ObjectProperty ; skos:scopeNote "Rule, set formula, score"@en ; skos:definition "What to do when data is missing"@en .
+sl:needsUnit a owl:DatatypeProperty ; skos:scopeNote "Quantity kind"@en ; skos:definition "True if a value without a unit is an error"@en .
+sl:nodeClass a owl:ObjectProperty ; skos:scopeNote "Lift mapping"@en ; skos:definition "The class of the node"@en .
+sl:normalization a owl:ObjectProperty ; skos:scopeNote "Identifier pattern"@en ; skos:definition "How to prepare a name"@en .
+sl:numeratorKind a owl:ObjectProperty ; skos:scopeNote "Quantity kind"@en ; skos:definition "The kind above the line of a quotient"@en .
+sl:objectClass a owl:ObjectProperty ; skos:scopeNote "Criterion, binding parts, provenance index"@en ; skos:definition "The class of the object of a property"@en .
+sl:ofSubject a owl:ObjectProperty ; skos:scopeNote "Completeness assertion (engine)"@en ; skos:definition "The entity that the assertion is about"@en .
+sl:outputSchema a owl:DatatypeProperty ; skos:scopeNote "Snapshot"@en ; skos:definition "The JSON Schema of the response"@en .
+sl:owner a owl:ObjectProperty ; skos:scopeNote "Each governed asset"@en ; skos:definition "The domain that approves a change"@en .
+sl:pagingModel a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "How the tool gives more pages"@en .
+sl:parameter a owl:DatatypeProperty ; skos:scopeNote "Tool input"@en ; skos:definition "The name of a tool parameter"@en .
+sl:parameterValue a owl:DatatypeProperty ; skos:scopeNote "Policy parameter"@en ; skos:definition "The number"@en .
+sl:periodEnd a owl:DatatypeProperty ; skos:scopeNote "Value node"@en ; skos:definition "The end of the period"@en .
+sl:periodStart a owl:DatatypeProperty ; skos:scopeNote "Value node"@en ; skos:definition "The start of the period"@en .
+sl:permittedRange a owl:ObjectProperty ; skos:scopeNote "Value type"@en ; skos:definition "The possible values"@en .
+sl:points a owl:DatatypeProperty ; skos:scopeNote "Criterion, band"@en ; skos:definition "The points"@en .
+sl:position a owl:DatatypeProperty ; skos:scopeNote "Argument"@en ; skos:definition "The place of an argument. The first is 1."@en .
+sl:priority a owl:DatatypeProperty ; skos:scopeNote "Tool binding, fallback"@en ; skos:definition "The sequence of bindings with the same rank, or of fallbacks"@en .
+sl:property a owl:ObjectProperty ; skos:scopeNote "Input, criterion, result key, lift field, tool input"@en ; skos:definition "An ontology property"@en .
+sl:propertyProvidedBy a owl:ObjectProperty ; skos:scopeNote "Property (derived)"@en ; skos:definition "The tools of a property. Do not write it."@en .
+sl:provenanceIndex a rdfs:Resource ; skos:scopeNote "Source rule"@en ; skos:definition "The named graph that describes each call"@en .
+sl:providedByTool a owl:ObjectProperty ; skos:scopeNote "Class (derived)"@en ; skos:definition "The tools of a class. Do not write it."@en .
+sl:providesFacet a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "A property of the subject in the response"@en .
+sl:providesInstancesOf a owl:ObjectProperty ; skos:scopeNote "Tool (derived)"@en ; skos:definition "The classes of a tool. Do not write it."@en .
+sl:providesProperty a owl:ObjectProperty ; skos:scopeNote "Tool (derived)"@en ; skos:definition "The properties of a tool. Do not write it."@en .
+sl:qualifiedClass a owl:ObjectProperty ; skos:scopeNote "Tool binding (derived)"@en ; skos:definition "The class of a qualified facet. Do not write it."@en .
+sl:qualifiedFacet a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "A facet with the class of its object"@en .
+sl:quantityKind a owl:ObjectProperty ; skos:scopeNote "Value type, unit"@en ; skos:definition "What a value measures"@en .
+sl:question a owl:DatatypeProperty ; skos:scopeNote "Attribute from the end user"@en ; skos:definition "The question to ask"@en .
+sl:rank a owl:DatatypeProperty ; skos:scopeNote "`sl:facetAuthority`, provenance index"@en ; skos:definition "The rank of a source. 1 is the best."@en .
+sl:reason a owl:DatatypeProperty ; skos:scopeNote "`sl:appliesWhen`"@en ; skos:definition "The text for the user when the condition is false"@en .
+sl:recordedDecimals a owl:DatatypeProperty ; skos:scopeNote "Value type"@en ; skos:definition "The precision of the source"@en .
+sl:referenceClass a owl:ObjectProperty ; skos:scopeNote "Lift field"@en ; skos:definition "The class of the entity that a key refers to"@en .
+sl:referenceRange a owl:ObjectProperty ; skos:scopeNote "Attribute"@en ; skos:definition "The normal values"@en .
+sl:regex a owl:DatatypeProperty ; skos:scopeNote "Identifier pattern"@en ; skos:definition "The form of an ID"@en .
+sl:requires a owl:ObjectProperty ; skos:scopeNote "Value type, kind"@en ; skos:definition "A characteristic that becomes mandatory"@en .
+sl:resultClass a owl:ObjectProperty ; skos:scopeNote "Formula, score"@en ; skos:definition "The class of the result node"@en .
+sl:resultKey a owl:ObjectProperty ; skos:scopeNote "Formula"@en ; skos:definition "A variable, and the property to it"@en .
+sl:resultOf a owl:ObjectProperty ; skos:scopeNote "Input, criterion"@en ; skos:definition "The result class of a different formula or score"@en .
+sl:retrievedAt a owl:DatatypeProperty ; skos:scopeNote "Provenance index"@en ; skos:definition "The retrieval time"@en .
+sl:returns a owl:ObjectProperty ; skos:scopeNote "Function"@en ; skos:definition "The datatype and the quantity kind of the result"@en .
+sl:rounding a owl:ObjectProperty ; skos:scopeNote "Value type"@en ; skos:definition "How the answer rounds"@en .
+sl:row a owl:ObjectProperty ; skos:scopeNote "Decision table"@en ; skos:definition "One row"@en .
+sl:ruleKind a owl:ObjectProperty ; skos:scopeNote "Rule"@en ; skos:definition "Derivation rule or source rule"@en .
+sl:sameKindAs a owl:DatatypeProperty ; skos:scopeNote "`sl:returns`"@en ; skos:definition "The variable of the argument that has the same quantity kind"@en .
+sl:scale a owl:ObjectProperty ; skos:scopeNote "Quantity kind"@en ; skos:definition "Which calculations are correct"@en .
+sl:selection a owl:ObjectProperty ; skos:scopeNote "Input, criterion"@en ; skos:definition "Which value to use from many"@en .
+sl:sensitivity a owl:ObjectProperty ; skos:scopeNote "Class or attribute"@en ; skos:definition "Who can see the value"@en .
+sl:significantDigits a owl:DatatypeProperty ; skos:scopeNote "Function"@en ; skos:definition "The number of digits that are correct"@en .
+sl:sourceAuthority a owl:DatatypeProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "The rank of the source for its facets"@en .
+sl:sourceKey a owl:ObjectProperty ; skos:scopeNote "Identifier pattern"@en ; skos:definition "The property that holds the key"@en .
+sl:standardLimit a owl:DatatypeProperty ; skos:scopeNote "Value node (engine)"@en ; skos:definition "The limit of a value with a comparator"@en .
+sl:standardUnit a owl:ObjectProperty ; skos:scopeNote "Value type"@en ; skos:definition "The unit of rules and formulas"@en .
+sl:standardValue a owl:DatatypeProperty ; skos:scopeNote "Value node, result node (engine)"@en ; skos:definition "The value in the standard unit"@en .
+sl:status a owl:ObjectProperty ; skos:scopeNote "Value node"@en ; skos:definition "For example `sl:Final`"@en .
+sl:subjectClass a owl:ObjectProperty ; skos:scopeNote "Score, tool binding"@en ; skos:definition "The class of the subject"@en .
+sl:subjectKey a owl:ObjectProperty ; skos:scopeNote "Score"@en ; skos:definition "The property from the result to the subject"@en .
+sl:subjectVariable a owl:ObjectProperty ; skos:scopeNote "Input"@en ; skos:definition "The query variable that has the property"@en .
+sl:suppliedBy a owl:ObjectProperty ; skos:scopeNote "Attribute, provenance index"@en ; skos:definition "`sl:EndUser` if no system has the value"@en .
+sl:suppliesFacet a owl:ObjectProperty ; skos:scopeNote "Tool binding (derived)"@en ; skos:definition "A facet that the binding gives. Do not write it."@en .
+sl:supportsConstraint a owl:ObjectProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "A filter that the tool applies"@en .
+sl:testCase a rdf:Property ; skos:scopeNote "Rule, formula, score, function"@en ; skos:definition "An input file with the expected result. For a function, a node with an expression."@en .
+sl:testData a owl:DatatypeProperty ; skos:scopeNote "Test case of a set function"@en ; skos:definition "The rows, as comma-separated values with a header"@en .
+sl:text a owl:DatatypeProperty ; skos:scopeNote "Instruction"@en ; skos:definition "The text to show"@en .
+sl:timeBasis a owl:ObjectProperty ; skos:scopeNote "Attribute"@en ; skos:definition "At a time, over a period, or fixed"@en .
+sl:timeout a owl:DatatypeProperty ; skos:scopeNote "Tool binding"@en ; skos:definition "The longest time of a call"@en .
+sl:timePrecision a owl:DatatypeProperty ; skos:scopeNote "Value type of a date"@en ; skos:definition "The smallest time unit, for example a day"@en .
+sl:tolerance a owl:DatatypeProperty ; skos:scopeNote "Formula"@en ; skos:definition "The largest difference between dates"@en .
+sl:toolId a owl:DatatypeProperty ; skos:scopeNote "Tool"@en ; skos:definition "The ID of the tool in the gateway"@en .
+sl:toUnit a owl:ObjectProperty ; skos:scopeNote "Conversion"@en ; skos:definition "The unit after the conversion"@en .
+sl:toUnitVariable a owl:DatatypeProperty ; skos:scopeNote "Conversion"@en ; skos:definition "The query variable with the unit after the conversion"@en .
+sl:uncertainty a owl:DatatypeProperty ; skos:scopeNote "Value node"@en ; skos:definition "For example plus or minus 0.02"@en .
+sl:unit a owl:ObjectProperty ; skos:scopeNote "Value node, input, criterion, lift field"@en ; skos:definition "The unit of a value, or the unit that an input needs"@en .
+sl:unitCode a owl:DatatypeProperty ; skos:scopeNote "Unit"@en ; skos:definition "The code, for example \"USD\""@en .
+sl:unitField a owl:DatatypeProperty ; skos:scopeNote "Lift field"@en ; skos:definition "The field with the unit code"@en .
+sl:upTo a owl:DatatypeProperty ; skos:scopeNote "Limits"@en ; skos:definition "The value must be equal to the limit or less"@en .
+sl:usedBinding a owl:ObjectProperty ; skos:scopeNote "Provenance index"@en ; skos:definition "The tool binding of the call"@en .
+sl:usesConversion a owl:ObjectProperty ; skos:scopeNote "Attribute"@en ; skos:definition "A conversion that is correct for this attribute"@en .
+sl:value a rdf:Property ; skos:scopeNote "Value node, result node"@en ; skos:definition "The recorded or calculated value"@en .
+sl:valueType a owl:ObjectProperty ; skos:scopeNote "Attribute, result class, parameter"@en ; skos:definition "The value type"@en .
+sl:variable a owl:DatatypeProperty ; skos:scopeNote "Input, result key, intermediate value, argument"@en ; skos:definition "The name of a variable, without the question mark"@en .
+sl:via a owl:ObjectProperty ; skos:scopeNote "`sl:linkedFacet`"@en ; skos:definition "The property that reaches the object"@en .
+sl:window a owl:DatatypeProperty ; skos:scopeNote "Input, criterion"@en ; skos:definition "The period to read"@en .
+
+# ---------- Permitted values ----------
+# An extension can add its own values only to a class with the note "open".
+
+sl:AsOfPolicy a owl:Class ; skos:definition "How the dates of the inputs must agree"@en ; skos:scopeNote "open"@en .
+sl:SameDate a sl:AsOfPolicy ; skos:definition "All the inputs have the same date"@en .
+sl:LatestSharedDate a sl:AsOfPolicy ; skos:definition "Use the latest date that all the inputs have"@en .
+sl:EachInput a sl:AsOfPolicy ; skos:definition "Each input has its own maximum age or window"@en .
+sl:WithinTolerance a sl:AsOfPolicy ; skos:definition "The dates differ by no more than the tolerance"@en .
+sl:WithinWindow a sl:AsOfPolicy ; skos:definition "All the dates are in the window of the input"@en .
+sl:SamePeriod a sl:AsOfPolicy ; skos:definition "The period is a key of the result"@en .
+
+sl:Selection a owl:Class ; skos:definition "Which value to use from many"@en ; skos:scopeNote "open"@en .
+sl:Latest a sl:Selection ; skos:definition "The value with the latest as-of"@en .
+sl:Earliest a sl:Selection ; skos:definition "The value with the earliest as-of"@en .
+sl:Highest a sl:Selection ; skos:definition "The highest value"@en .
+sl:Lowest a sl:Selection ; skos:definition "The lowest value"@en .
+
+sl:Rounding a owl:Class ; skos:definition "How an answer rounds a value"@en ; skos:scopeNote "open"@en .
+sl:HalfUp a sl:Rounding ; skos:definition "A half goes away from zero"@en .
+sl:HalfEven a sl:Rounding ; skos:definition "A half goes to the nearest even digit"@en .
+
+sl:SensitivityLevel a owl:Class ; skos:definition "Who can see a value"@en ; skos:scopeNote "open"@en .
+sl:NotRestricted a sl:SensitivityLevel ; skos:definition "No restriction"@en .
+
+sl:AbsentReason a owl:Class ; skos:definition "Why a value is absent"@en ; skos:scopeNote "open"@en .
+sl:NotRecorded a sl:AbsentReason ; skos:definition "The source has no value"@en .
+sl:Withheld a sl:AbsentReason ; skos:definition "The source has a value, but does not show it"@en .
+
+sl:Form a owl:Class ; skos:definition "The form of a value"@en .
+sl:Quantity a sl:Form ; skos:definition "A number that measures or counts"@en .
+sl:Range a sl:Form ; skos:definition "A lower and an upper limit"@en .
+sl:Code a sl:Form ; skos:definition "One item of a list"@en .
+sl:TrueFalse a sl:Form ; skos:definition "Yes or no"@en .
+sl:DateTime a sl:Form ; skos:definition "A date or a time"@en .
+sl:Identifier a sl:Form ; skos:definition "A key of an entity"@en .
+sl:Text a sl:Form ; skos:definition "Free text"@en .
+
+sl:TimeBasis a owl:Class ; skos:definition "How a value depends on time"@en .
+sl:AtTime a sl:TimeBasis ; skos:definition "Correct at one moment"@en .
+sl:OverPeriod a sl:TimeBasis ; skos:definition "Builds up in a period"@en .
+sl:Fixed a sl:TimeBasis ; skos:definition "Does not depend on time"@en .
+
+sl:Scale a owl:Class ; skos:definition "Which calculations are correct for a kind"@en .
+sl:RatioScale a sl:Scale ; skos:definition "The scale has a true zero, so ratios and differences are correct"@en .
+sl:IntervalScale a sl:Scale ; skos:definition "The scale has no true zero, so differences and averages are correct, but not ratios"@en .
+sl:LogarithmicScale a sl:Scale ; skos:definition "Each step is a multiplication, for example pH. Only comparisons are correct."@en .
+
+sl:ValueStatus a owl:Class ; skos:definition "The status of a recorded value"@en .
+sl:Preliminary a sl:ValueStatus ; skos:definition "The source can still change the value. The answer discloses it."@en .
+sl:Final a sl:ValueStatus ; skos:definition "The source approved the value"@en .
+sl:Corrected a sl:ValueStatus ; skos:definition "The source replaced an earlier final value"@en .
+sl:Invalid a sl:ValueStatus ; skos:definition "The source withdrew the value. The engine does not use it."@en .
+
+sl:Comparator a owl:Class ; skos:definition "The relation of the exact value to the recorded number"@en .
+sl:LessThan a sl:Comparator ; skos:definition "Less than the recorded number"@en .
+sl:AtMost a sl:Comparator ; skos:definition "Equal to the recorded number or less"@en .
+sl:AtLeast a sl:Comparator ; skos:definition "Equal to the recorded number or more"@en .
+sl:MoreThan a sl:Comparator ; skos:definition "More than the recorded number"@en .
+
+sl:Characteristic a owl:Class ; skos:definition "A characteristic that sl:requires can make mandatory"@en .
+sl:SourceTime a sl:Characteristic ; skos:definition "The as-of comes from the source, not from the retrieval"@en .
+sl:Status a sl:Characteristic ; skos:definition "The value has sl:status"@en .
+sl:Method a sl:Characteristic ; skos:definition "The value has sl:method"@en .
+sl:Uncertainty a sl:Characteristic ; skos:definition "The value has sl:uncertainty"@en .
+
+sl:MissingDataBehavior a owl:Class ; skos:definition "What to do when data is missing"@en .
+sl:Unknown a sl:MissingDataBehavior ; skos:definition "The result is unknown"@en .
+sl:UseAvailable a sl:MissingDataBehavior ; skos:definition "Use the available data, and disclose the missing data"@en .
+
+sl:RuleKind a owl:Class ; skos:definition "Which facts a rule reads"@en .
+sl:DerivationRule a sl:RuleKind ; skos:definition "All the facts together"@en .
+sl:SourceRule a sl:RuleKind ; skos:definition "The facts of each call, with the provenance index"@en .
+
+sl:FunctionKind a owl:Class ; skos:definition "The rows that a function reads"@en .
+sl:RowFunction a sl:FunctionKind ; skos:definition "One row"@en .
+sl:SetFunction a sl:FunctionKind ; skos:definition "All the rows with the same keys"@en .
+
+sl:ValueSupplier a owl:Class ; skos:definition "Who supplies a value that no system has"@en .
+sl:EndUser a sl:ValueSupplier ; skos:definition "The end user"@en .
+
+sl:BindingKind a owl:Class ; skos:definition "What a tool binding is for"@en .
+sl:FactBinding a sl:BindingKind ; skos:definition "Returns facts about a subject"@en .
+sl:LookupBinding a sl:BindingKind ; skos:definition "Changes a name into a source key"@en .
+
+sl:CompletenessBasis a owl:Class ; skos:definition "How complete a response is"@en .
+sl:CompleteInSource a sl:CompletenessBasis ; skos:definition "The system of record returns all its data"@en .
+sl:Attested a sl:CompletenessBasis ; skos:definition "A person confirmed the data on a date"@en .
+sl:Partial a sl:CompletenessBasis ; skos:definition "Neither of the two"@en .
+
+sl:ExistenceMode a owl:Class ; skos:definition "If a tool can answer \"does one exist?\""@en .
+sl:Supported a sl:ExistenceMode ; skos:definition "The tool can answer it"@en .
+
+sl:ConstraintType a owl:Class ; skos:definition "The filters that a tool can apply"@en .
+sl:TimeWindow a sl:ConstraintType ; skos:definition "A time window"@en .
+
+sl:PagingModel a owl:Class ; skos:definition "How a tool gives more pages"@en .
+sl:CursorPaging a sl:PagingModel ; skos:definition "With a cursor"@en .
+sl:NoPaging a sl:PagingModel ; skos:definition "The response has one page"@en .
+
+sl:InputSource a owl:Class ; skos:definition "The source of a tool parameter"@en .
+sl:SubjectSourceKey a sl:InputSource ; skos:definition "The source key of the subject"@en .
+sl:EntitySourceKey a sl:InputSource ; skos:definition "The source key of a different entity"@en .
+sl:WindowStart a sl:InputSource ; skos:definition "The start of the time window"@en .
+sl:WindowEnd a sl:InputSource ; skos:definition "The end of the time window"@en .
+sl:AsOfDate a sl:InputSource ; skos:definition "The as-of date of the question"@en .
+sl:ContextGraphFact a sl:InputSource ; skos:definition "A fact of an earlier round"@en .
+sl:EntityMention a sl:InputSource ; skos:definition "The text of a name"@en .
+
+sl:MentionKind a owl:Class ; skos:definition "How a question names an entity"@en .
+sl:IdentifierMention a sl:MentionKind ; skos:definition "With an ID"@en .
+sl:NameMention a sl:MentionKind ; skos:definition "With a name"@en .
+
+sl:Normalization a owl:Class ; skos:definition "How to prepare a name"@en .
+sl:TrimAndCaseFold a sl:Normalization ; skos:definition "Remove spaces at the ends, and ignore upper and lower case"@en .
+
+sl:KeyScope a owl:Class ; skos:definition "Where a source key is unique"@en .
+sl:Parent a sl:KeyScope ; skos:definition "Only in the parent object"@en .
+
+# ---------- Quantity kinds and units ----------
+# The two classes are open. If a kind does not state sl:scale, it is sl:RatioScale.
+
+sl:Money a sl:QuantityKind ; skos:definition "An amount of a currency"@en ;
+    sl:additive true ; sl:needsUnit true ; sl:scale sl:RatioScale .
+sl:Count a sl:QuantityKind ; skos:definition "A number of items"@en ;
+    sl:additive true ; sl:needsUnit false ; sl:scale sl:RatioScale .
+sl:Ratio a sl:QuantityKind ; skos:definition "One value divided by a value of the same kind"@en ;
+    sl:additive false ; sl:needsUnit false ; sl:scale sl:RatioScale .
+sl:Price a sl:QuantityKind ; skos:definition "Money for each counted item"@en ;
+    sl:additive false ; sl:needsUnit true ; sl:scale sl:RatioScale ;
+    sl:numeratorKind sl:Money ; sl:denominatorKind sl:Count .
+sl:Duration a sl:QuantityKind ; skos:definition "A length of time"@en ;
+    sl:additive true ; sl:needsUnit true ; sl:scale sl:RatioScale .
+sl:Length a sl:QuantityKind ; skos:definition "A distance"@en ;
+    sl:additive true ; sl:needsUnit true ; sl:scale sl:RatioScale .
+sl:Area a sl:QuantityKind ; skos:definition "The size of a surface"@en ;
+    sl:additive true ; sl:needsUnit true ; sl:scale sl:RatioScale .
+sl:Volume a sl:QuantityKind ; skos:definition "The size of a space"@en ;
+    sl:additive true ; sl:needsUnit true ; sl:scale sl:RatioScale .
+sl:Mass a sl:QuantityKind ; skos:definition "The mass of a body"@en ;
+    sl:additive true ; sl:needsUnit true ; sl:scale sl:RatioScale .
+sl:Temperature a sl:QuantityKind ; skos:definition "How hot or cold a thing is"@en ;
+    sl:additive false ; sl:needsUnit true ; sl:scale sl:IntervalScale .
+
+sl:One a sl:Unit ; skos:definition "The unit of a number without a unit"@en ;
+    sl:quantityKind sl:Ratio ; sl:unitCode "1" ; sl:codeSystem "UCUM" .
+
+# ---------- Functions ----------
+# A result is correct if it agrees with sl:expected in the number of sl:significantDigits.
+# If sl:returns has no kind, Bundle CI cannot check the kind of the expression.
+
+sl:power a sl:Function ;
+    skos:definition "x to the power y"@en ;
+    sl:functionKind sl:RowFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "x" ; sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ,
+        [ sl:position 2 ; sl:variable "y" ; sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:significantDigits 30 ;
+    sl:testCase
+        [ sl:expression 'sl:power(2, 0.5)' ; sl:expected 1.41421356237309504880168872421 ] .
+
+sl:exp a sl:Function ;
+    skos:definition "The constant e to the power x"@en ;
+    sl:functionKind sl:RowFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "x" ; sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:significantDigits 30 ;
+    sl:testCase
+        [ sl:expression 'sl:exp(1)' ; sl:expected 2.71828182845904523536028747135 ] .
+
+sl:ln a sl:Function ;
+    skos:definition "The natural logarithm of x. If x is zero or less, the result is unknown."@en ;
+    sl:functionKind sl:RowFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "x" ; sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:significantDigits 30 ;
+    sl:testCase
+        [ sl:expression 'sl:ln(2)' ; sl:expected 0.693147180559945309417232121458 ] ,
+        [ sl:expression 'sl:ln(0)' ; sl:expected sl:Unknown ] .
+
+sl:sqrt a sl:Function ;
+    skos:definition "The square root of x. If x is less than zero, the result is unknown."@en ;
+    sl:functionKind sl:RowFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "x" ; sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:significantDigits 30 ;
+    sl:testCase
+        [ sl:expression 'sl:sqrt(9)' ; sl:expected 3 ] ,
+        [ sl:expression 'sl:sqrt(-1)' ; sl:expected sl:Unknown ] .
+
+sl:least a sl:Function ;
+    skos:definition "The smaller of two values"@en ;
+    sl:functionKind sl:RowFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "a" ; sl:datatype xsd:decimal ] ,
+        [ sl:position 2 ; sl:variable "b" ; sl:datatype xsd:decimal ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:sameKindAs "a" ] ;
+    sl:significantDigits 34 ;
+    sl:testCase
+        [ sl:expression 'sl:least(2, 3)' ; sl:expected 2 ] .
+
+sl:greatest a sl:Function ;
+    skos:definition "The larger of two values"@en ;
+    sl:functionKind sl:RowFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "a" ; sl:datatype xsd:decimal ] ,
+        [ sl:position 2 ; sl:variable "b" ; sl:datatype xsd:decimal ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:sameKindAs "a" ] ;
+    sl:significantDigits 34 ;
+    sl:testCase
+        [ sl:expression 'sl:greatest(2, 3)' ; sl:expected 3 ] .
+
+sl:round a sl:Function ;
+    skos:definition "x with n decimal places. A half goes away from zero."@en ;
+    sl:functionKind sl:RowFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "x" ; sl:datatype xsd:decimal ] ,
+        [ sl:position 2 ; sl:variable "n" ; sl:datatype xsd:integer ; sl:quantityKind sl:Ratio ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:sameKindAs "x" ] ;
+    sl:significantDigits 34 ;
+    sl:testCase
+        [ sl:expression 'sl:round(2.5, 0)' ; sl:expected 3 ] ,
+        [ sl:expression 'sl:round(-2.5, 0)' ; sl:expected -3 ] .
+
+sl:normalDistribution a sl:Function ;
+    skos:definition "The part of the standard normal distribution below z"@en ;
+    sl:functionKind sl:RowFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "z" ; sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:significantDigits 12 ;
+    sl:testCase
+        [ sl:expression 'sl:normalDistribution(1.96)' ; sl:expected 0.975002104852 ] .
+
+sl:normalQuantile a sl:Function ;
+    skos:definition "The z that has the part p of the standard normal distribution below it. If p is not between 0 and 1, the result is unknown."@en ;
+    sl:functionKind sl:RowFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "p" ; sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:significantDigits 12 ;
+    sl:testCase
+        [ sl:expression 'sl:normalQuantile(0.975)' ; sl:expected 1.95996398454 ] ,
+        [ sl:expression 'sl:normalQuantile(1)' ; sl:expected sl:Unknown ] .
+
+sl:daysBetween a sl:Function ;
+    skos:definition "The number of days from start to end"@en ;
+    sl:functionKind sl:RowFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "start" ; sl:datatype xsd:date ] ,
+        [ sl:position 2 ; sl:variable "end" ; sl:datatype xsd:date ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:quantityKind sl:Count ] ;
+    sl:significantDigits 34 ;
+    sl:testCase
+        [ sl:expression 'sl:daysBetween("2026-02-01"^^xsd:date, "2026-03-01"^^xsd:date)' ; sl:expected 28 ] .
+
+sl:hoursBetween a sl:Function ;
+    skos:definition "The number of hours from start to end, with decimals. If a value has no time or no time zone, the result is unknown."@en ;
+    sl:functionKind sl:RowFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "start" ; sl:datatype xsd:dateTime ] ,
+        [ sl:position 2 ; sl:variable "end" ; sl:datatype xsd:dateTime ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:quantityKind sl:Count ] ;
+    sl:significantDigits 30 ;
+    sl:testCase
+        [ sl:expression 'sl:hoursBetween("2026-02-01T08:00:00Z"^^xsd:dateTime, "2026-02-01T09:30:00Z"^^xsd:dateTime)' ; sl:expected 1.5 ] .
+
+sl:yearsBetween a sl:Function ;
+    skos:definition "Complete calendar years from start to end. A year from 29 February is complete on 1 March."@en ;
+    sl:functionKind sl:RowFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "start" ; sl:datatype xsd:date ] ,
+        [ sl:position 2 ; sl:variable "end" ; sl:datatype xsd:date ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:quantityKind sl:Count ] ;
+    sl:significantDigits 34 ;
+    sl:testCase
+        [ sl:expression 'sl:yearsBetween("2000-02-29"^^xsd:date, "2026-02-28"^^xsd:date)' ; sl:expected 25 ] ,
+        [ sl:expression 'sl:yearsBetween("2000-02-29"^^xsd:date, "2026-03-01"^^xsd:date)' ; sl:expected 26 ] .
+
+sl:addDays a sl:Function ;
+    skos:definition "The date that is a whole number of days after start"@en ;
+    sl:functionKind sl:RowFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "start" ; sl:datatype xsd:date ] ,
+        [ sl:position 2 ; sl:variable "days" ; sl:datatype xsd:integer ; sl:quantityKind sl:Count ] ;
+    sl:returns [ sl:datatype xsd:date ] ;
+    sl:significantDigits 34 ;
+    sl:testCase
+        [ sl:expression 'sl:addDays("2026-02-27"^^xsd:date, 2)' ; sl:expected "2026-03-01"^^xsd:date ] .
+
+sl:product a sl:Function ;
+    skos:definition "All the values multiplied"@en ;
+    sl:functionKind sl:SetFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "x" ; sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:significantDigits 30 ;
+    sl:testCase
+        [ sl:expression 'sl:product(?x)' ; sl:testData "x\n1\n2\n3\n10" ; sl:expected 60 ] .
+
+sl:median a sl:Function ;
+    skos:definition "The middle value. For an even count, the average of the two middle values."@en ;
+    sl:functionKind sl:SetFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "x" ; sl:datatype xsd:decimal ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:sameKindAs "x" ] ;
+    sl:significantDigits 30 ;
+    sl:testCase
+        [ sl:expression 'sl:median(?x)' ; sl:testData "x\n1\n2\n3\n10" ; sl:expected 2.5 ] .
+
+sl:percentile a sl:Function ;
+    skos:definition "The value at the part p of the sorted values, with p from 0 to 1. The position is p multiplied by the count minus 1. The function interpolates between the two nearest values."@en ;
+    sl:functionKind sl:SetFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "x" ; sl:datatype xsd:decimal ] ,
+        [ sl:position 2 ; sl:variable "p" ; sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:sameKindAs "x" ] ;
+    sl:significantDigits 30 ;
+    sl:testCase
+        [ sl:expression 'sl:percentile(?x, 0.9)' ; sl:testData "x\n1\n2\n3\n10" ; sl:expected 7.9 ] .
+
+sl:stddev a sl:Function ;
+    skos:definition "The standard deviation of a sample. The divisor is the count minus 1."@en ;
+    sl:functionKind sl:SetFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "x" ; sl:datatype xsd:decimal ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:sameKindAs "x" ] ;
+    sl:significantDigits 30 ;
+    sl:testCase
+        [ sl:expression 'sl:stddev(?x)' ; sl:testData "x\n1\n2\n3\n10" ; sl:expected 4.08248290463863016366214012451 ] ,
+        [ sl:expression 'sl:stddev(?x)' ; sl:testData "x\n1" ; sl:expected sl:Unknown ] .
+
+sl:variance a sl:Function ;
+    skos:definition "The variance of a sample. The divisor is the count minus 1."@en ;
+    sl:functionKind sl:SetFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "x" ; sl:datatype xsd:decimal ] ;
+    sl:returns [ sl:datatype xsd:decimal ] ;
+    sl:significantDigits 30 ;
+    sl:testCase
+        [ sl:expression 'sl:variance(?x)' ; sl:testData "x\n1\n2\n3\n10" ; sl:expected 16.6666666666666666666666666667 ] .
+
+sl:correlation a sl:Function ;
+    skos:definition "The Pearson correlation of two columns, from -1 to 1"@en ;
+    sl:functionKind sl:SetFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "x" ; sl:datatype xsd:decimal ] ,
+        [ sl:position 2 ; sl:variable "y" ; sl:datatype xsd:decimal ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:significantDigits 30 ;
+    sl:testCase
+        [ sl:expression 'sl:correlation(?x, ?y)' ; sl:testData "x,y\n1,2\n2,4\n3,5\n10,9" ; sl:expected 0.970725343394150963532098033550 ] .
+
+sl:slope a sl:Function ;
+    skos:definition "The slope of the line through the points, by ordinary least squares"@en ;
+    sl:functionKind sl:SetFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "x" ; sl:datatype xsd:decimal ] ,
+        [ sl:position 2 ; sl:variable "y" ; sl:datatype xsd:decimal ] ;
+    sl:returns [ sl:datatype xsd:decimal ] ;
+    sl:significantDigits 30 ;
+    sl:testCase
+        [ sl:expression 'sl:slope(?x, ?y)' ; sl:testData "x,y\n1,2\n2,4\n3,5\n10,9" ; sl:expected 0.7 ] .
+
+sl:intercept a sl:Function ;
+    skos:definition "The value of y on the line for x equal to zero, by ordinary least squares"@en ;
+    sl:functionKind sl:SetFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "x" ; sl:datatype xsd:decimal ] ,
+        [ sl:position 2 ; sl:variable "y" ; sl:datatype xsd:decimal ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:sameKindAs "y" ] ;
+    sl:significantDigits 30 ;
+    sl:testCase
+        [ sl:expression 'sl:intercept(?x, ?y)' ; sl:testData "x,y\n1,2\n2,4\n3,5\n10,9" ; sl:expected 2.2 ] .
+
+sl:presentValue a sl:Function ;
+    skos:definition "The value of the cash flows on the first date. The rate is for one year. The exponent is the number of days divided by 365."@en ;
+    sl:functionKind sl:SetFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "amount" ; sl:datatype xsd:decimal ; sl:quantityKind sl:Money ] ,
+        [ sl:position 2 ; sl:variable "date" ; sl:datatype xsd:date ] ,
+        [ sl:position 3 ; sl:variable "rate" ; sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:quantityKind sl:Money ] ;
+    sl:significantDigits 30 ;
+    sl:testCase
+        [ sl:expression 'sl:presentValue(?amount, ?date, 0.05)' ; sl:testData "amount,date\n-100,2025-01-01\n110,2026-01-01" ; sl:expected 4.76190476190476190476190476190 ] .
+
+sl:internalRateOfReturn a sl:Function ;
+    skos:definition "The yearly rate that gives a present value of zero. If the amounts do not have exactly one change of sign in the sequence of dates, the result is unknown."@en ;
+    sl:functionKind sl:SetFunction ;
+    sl:argument
+        [ sl:position 1 ; sl:variable "amount" ; sl:datatype xsd:decimal ; sl:quantityKind sl:Money ] ,
+        [ sl:position 2 ; sl:variable "date" ; sl:datatype xsd:date ] ;
+    sl:returns [ sl:datatype xsd:decimal ; sl:quantityKind sl:Ratio ] ;
+    sl:significantDigits 12 ;
+    sl:testCase
+        [ sl:expression 'sl:internalRateOfReturn(?amount, ?date)' ; sl:testData "amount,date\n-100,2025-01-01\n110,2026-01-01" ; sl:expected 0.1 ] ,
+        [ sl:expression 'sl:internalRateOfReturn(?amount, ?date)' ; sl:testData "amount,date\n-100,2025-01-01\n230,2026-01-01\n-132,2027-01-01" ; sl:expected sl:Unknown ] .
